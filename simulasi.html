@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Kelas Virtual 3D — GempaEdu</title>
+  <meta name="description" content="Simulasi kelas virtual 3D interaktif: dialog guru dan lima siswa, guncangan gempa, tindakan Drop Cover Hold On, dan evakuasi ke titik kumpul." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: "#eef4ff", 100: "#d9e6ff", 200: "#b9d2ff", 300: "#8ab4ff",
+              400: "#548dff", 500: "#2f6bf5", 600: "#1a4ed8", 700: "#0f3b7a",
+              800: "#0a2757", 900: "#071b3d", 950: "#04122b"
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 24px 60px -30px rgba(7, 27, 61, 0.35)",
+            glow: "0 0 60px -12px rgba(56, 189, 248, 0.35)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="simulasi" class="bg-[#f5f8fd] font-sans text-slate-800 antialiased">
+  <div id="site-header"></div>
+
+  <main id="main-content" class="pb-20">
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-[#04122b] pb-10 pt-32 lg:pt-36">
+      <div class="hero-grid pointer-events-none absolute inset-0"></div>
+      <div class="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-sky-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-[11.5px] text-slate-500" aria-label="Breadcrumb">
+          <a href="index.html" class="transition hover:text-white">Beranda</a>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+          <a href="materi.html" class="transition hover:text-white">Materi</a>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+          <span class="font-semibold text-sky-300">Simulasi 3D</span>
+        </nav>
+
+        <div class="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-amber-300">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>Fitur Unggulan · Kelas Virtual
+            </span>
+            <h1 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.9rem]">
+              Ketika fisika bertemu <span class="text-sky-300">kesiapsiagaan.</span>
+            </h1>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300/90">
+              Ikuti dialog Pak Ilham dengan lima siswa, rasakan guncangan, pilih tindakan yang tepat, dan evakuasi ke titik kumpul. Semua dalam satu skenario interaktif.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300"><i data-lucide="users" class="h-3.5 w-3.5 text-sky-400"></i>6 karakter</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300"><i data-lucide="messages-square" class="h-3.5 w-3.5 text-amber-400"></i>Dialog bercabang</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300"><i data-lucide="box" class="h-3.5 w-3.5 text-emerald-400"></i>Three.js</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATOR -->
+    <section class="pt-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-5 xl:grid-cols-[1fr_330px]">
+          <div class="min-w-0">
+            <!-- 3D STAGE -->
+            <div id="sim-stage" class="sim-stage relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-navy-950/30 sm:aspect-[16/10]">
+              <div id="canvas-shake" class="absolute inset-0">
+                <canvas id="scene-canvas" class="h-full w-full"></canvas>
+              </div>
+
+              <!-- overlays -->
+              <div class="pointer-events-none absolute inset-0 sim-vignette"></div>
+              <div id="alarm-overlay" class="pointer-events-none absolute inset-0 hidden alarm-glow"></div>
+
+              <div class="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-3 sm:p-4">
+                <div id="sim-status" class="flex items-center gap-2 rounded-full border border-emerald-400/30 bg-[#04122b]/80 px-3 py-1.5 text-[10.5px] font-bold text-emerald-300 backdrop-blur">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 blink-dot"></span>
+                  <span id="sim-status-label">Kelas tenang</span>
+                </div>
+                <div class="pointer-events-auto flex items-center gap-1.5">
+                  <button type="button" id="recenter-btn" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#04122b]/70 text-slate-300 backdrop-blur transition hover:border-sky-400/40 hover:text-white" aria-label="Pusatkan kamera" title="Pusatkan kamera"><i data-lucide="focus" class="h-4 w-4"></i></button>
+                  <button type="button" id="fullscreen-btn" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#04122b]/70 text-slate-300 backdrop-blur transition hover:border-sky-400/40 hover:text-white" aria-label="Layar penuh" title="Layar penuh"><i data-lucide="maximize-2" class="h-4 w-4"></i></button>
+                </div>
+              </div>
+
+              <div id="quake-alert" class="pointer-events-none absolute left-1/2 top-16 z-20 hidden w-[min(92%,460px)] -translate-x-1/2 rounded-xl border border-red-400/40 bg-red-500/90 px-4 py-3 text-center shadow-2xl shadow-red-950/40 backdrop-blur">
+                <p class="flex items-center justify-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">
+                  <i data-lucide="triangle-alert" class="h-4 w-4"></i>Guncangan terdeteksi
+                </p>
+                <p class="mt-1 text-[11.5px] text-red-50">Drop · Cover · Hold On</p>
+              </div>
+
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 p-3 sm:p-4">
+                <div class="rounded-lg border border-white/10 bg-[#04122b]/75 px-2.5 py-1.5 text-[9.5px] font-semibold text-slate-300 backdrop-blur">
+                  <span class="text-sky-300">Ruang Fisika</span> · Scene demo 3D
+                </div>
+                <div class="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-[#04122b]/75 px-2.5 py-1.5 text-[9.5px] text-slate-500 backdrop-blur sm:flex">
+                  <i data-lucide="mouse-pointer-2" class="h-3 w-3"></i>Drag untuk melihat sekitar · scroll untuk zoom
+                </div>
+              </div>
+
+              <!-- loader -->
+              <div id="scene-loader" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#071b3d] text-center">
+                <div class="relative h-14 w-14">
+                  <span class="absolute inset-0 rounded-full border-2 border-sky-400/20"></span>
+                  <span class="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-amber-400"></span>
+                  <i data-lucide="box" class="absolute inset-0 m-auto h-5 w-5 text-sky-300"></i>
+                </div>
+                <p class="mt-4 text-xs font-bold text-white">Menyiapkan kelas 3D…</p>
+                <p class="mt-1 text-[10.5px] text-slate-500">Memuat Three.js dan aset scene</p>
+              </div>
+
+              <div id="scene-fallback" class="absolute inset-0 z-30 hidden flex-col items-center justify-center bg-[#071b3d] p-8 text-center">
+                <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-300 ring-1 ring-amber-400/20"><i data-lucide="monitor-off" class="h-6 w-6"></i></span>
+                <p class="mt-4 font-display text-sm font-bold text-white">Visual 3D tidak dapat dimuat</p>
+                <p class="mt-1.5 max-w-sm text-[11.5px] leading-relaxed text-slate-500">Browser mungkin tidak mendukung WebGL atau CDN sedang tidak dapat diakses. Dialog simulasi tetap berfungsi—ikuti alurnya melalui panel di bawah.</p>
+              </div>
+            </div>
+
+            <!-- DIALOGUE -->
+            <div class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-soft">
+              <div class="h-1 bg-slate-100"><div id="dialogue-progress" class="h-full w-0 bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-500"></div></div>
+
+              <div class="p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-blue-700"><i data-lucide="clapperboard" class="h-3 w-3"></i>Skenario</span>
+                    <span id="step-counter" class="text-[11px] font-semibold text-slate-500">Langkah 1 / 26</span>
+                  </div>
+                  <button type="button" id="auto-btn" aria-pressed="false" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-500 transition hover:border-blue-300 hover:text-blue-700">
+                    <span id="auto-dot" class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+                    <i data-lucide="play" class="h-3 w-3"></i>Auto-play
+                  </button>
+                </div>
+
+                <div class="mt-4 flex gap-4">
+                  <div class="dialogue-avatar h-14 w-14 flex-none sm:h-16 sm:w-16">
+                    <div id="speaker-avatar" class="font-display text-sm text-navy-900">PI</div>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 id="speaker-name" class="font-display text-base font-bold text-navy-900">Pak Ilham</h2>
+                      <span id="speaker-role" class="rounded-full bg-amber-50 px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-amber-700">Guru</span>
+                      <span id="speaker-state" class="hidden items-center gap-1 text-[10px] text-slate-500 sm:inline-flex"><span class="typing-dots"><span></span><span></span><span></span></span>berbicara</span>
+                    </div>
+                    <p id="dialogue-text" class="dialogue-text mt-2 text-[14.5px] leading-relaxed text-slate-700">Selamat pagi, anak-anak! Hari ini kita belajar fisika kebencanaan.</p>
+                    <div id="choice-area" class="mt-4 hidden space-y-2"></div>
+                    <div id="choice-feedback" class="mt-3 hidden rounded-xl border px-3.5 py-3 text-[12px] leading-relaxed"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-3">
+                <div class="flex items-center gap-2">
+                  <button type="button" id="restart-btn" class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[11.5px] font-bold text-slate-500 transition hover:bg-white hover:text-blue-700">
+                    <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>Ulangi
+                  </button>
+                  <span class="hidden text-[10.5px] text-slate-500 md:inline">Tekan <kbd class="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-sans text-[9.5px] font-bold">→</kbd> untuk melanjutkan</span>
+                </div>
+                <button type="button" id="next-btn" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0">
+                  Lanjut
+                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIDEBAR -->
+          <aside class="space-y-4">
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Roster kelas</p>
+                <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[9.5px] font-bold text-slate-500">6 orang</span>
+              </div>
+              <div id="roster" class="mt-3 space-y-1"></div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl bg-[#04122b] p-5 text-white shadow-lg">
+              <div class="hero-grid pointer-events-none absolute inset-0"></div>
+              <div class="relative">
+                <div class="flex items-center justify-between">
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-sky-300">Status simulasi</p>
+                  <span id="status-dot" class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <p id="status-badge" class="mt-2 font-display text-xl font-bold text-emerald-300">Tenang</p>
+                <p id="phase-name" class="mt-0.5 text-[11px] text-slate-500">Fase: Pengenalan</p>
+
+                <div id="phase-list" class="mt-4 space-y-2 border-t border-white/10 pt-4 text-[11px]">
+                  <div class="flex items-center gap-2.5 text-slate-500" data-phase="0"><span class="flex h-4 w-4 items-center justify-center rounded-full border border-white/20 text-[8px] font-bold">1</span>Pengenalan</div>
+                  <div class="flex items-center gap-2.5 text-slate-500" data-phase="1"><span class="flex h-4 w-4 items-center justify-center rounded-full border border-white/20 text-[8px] font-bold">2</span>Tanya jawab</div>
+                  <div class="flex items-center gap-2.5 text-slate-500" data-phase="2"><span class="flex h-4 w-4 items-center justify-center rounded-full border border-white/20 text-[8px] font-bold">3</span>Guncangan</div>
+                  <div class="flex items-center gap-2.5 text-slate-500" data-phase="3"><span class="flex h-4 w-4 items-center justify-center rounded-full border border-white/20 text-[8px] font-bold">4</span>Mitigasi</div>
+                  <div class="flex items-center gap-2.5 text-slate-500" data-phase="4"><span class="flex h-4 w-4 items-center justify-center rounded-full border border-white/20 text-[8px] font-bold">5</span>Evakuasi</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-amber-200/70 bg-amber-50/80 p-4">
+              <div class="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-700"><i data-lucide="info" class="h-3.5 w-3.5"></i>Catatan</div>
+              <p class="mt-2 text-[11.5px] leading-relaxed text-amber-900/80">Ini adalah simulasi edukasi. Saat gempa sungguhan, ikuti prosedur resmi dan instruksi petugas setempat.</p>
+            </div>
+
+            <a href="materi.html#drop-cover-hold-on" class="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 transition hover:border-blue-300 hover:shadow-sm">
+              <span class="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-blue-50 text-blue-700"><i data-lucide="book-open" class="h-4 w-4"></i></span>
+              <span class="flex-1"><span class="block text-[11.5px] font-bold text-navy-900">Baca teori Drop, Cover, Hold On</span><span class="block text-[10px] text-slate-500">Materi mitigasi · 8 menit</span></span>
+              <i data-lucide="arrow-right" class="h-4 w-4 text-slate-300 transition group-hover:text-blue-700"></i>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section id="alur" class="scroll-mt-28 pt-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-8 rounded-full bg-amber-400"></span>
+            <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-blue-700">Alur Skenario</span>
+          </div>
+          <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Lima fase, satu pengalaman belajar.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-500">Skenario berjalan otomatis atau manual. Di titik kritis, Anda diminta memilih tindakan yang paling aman.</p>
+        </div>
+
+        <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <li class="reveal rounded-2xl border border-slate-200/80 bg-white p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 font-display text-xs font-bold text-blue-700 ring-1 ring-blue-100">01</span>
+            <h3 class="mt-3 font-display text-sm font-bold text-navy-900">Pengenalan</h3>
+            <p class="mt-1 text-[11.5px] leading-relaxed text-slate-500">Guru membuka kelas fisika kebencanaan dan memantik pengalaman siswa.</p>
+          </li>
+          <li class="reveal rounded-2xl border border-slate-200/80 bg-white p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 font-display text-xs font-bold text-sky-700 ring-1 ring-sky-100">02</span>
+            <h3 class="mt-3 font-display text-sm font-bold text-navy-900">Tanya jawab</h3>
+            <p class="mt-1 text-[11.5px] leading-relaxed text-slate-500">Siswa bertanya tentang penyebab gempa serta gelombang P dan S.</p>
+          </li>
+          <li class="reveal rounded-2xl border border-slate-200/80 bg-white p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 font-display text-xs font-bold text-red-600 ring-1 ring-red-100">03</span>
+            <h3 class="mt-3 font-display text-sm font-bold text-navy-900">Guncangan</h3>
+            <p class="mt-1 text-[11.5px] leading-relaxed text-slate-500">Gempa tiba-tiba mengguncang kelas. Efek kamera dan alarm aktif.</p>
+          </li>
+          <li class="reveal rounded-2xl border border-slate-200/80 bg-white p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 font-display text-xs font-bold text-amber-700 ring-1 ring-amber-100">04</span>
+            <h3 class="mt-3 font-display text-sm font-bold text-navy-900">Mitigasi</h3>
+            <p class="mt-1 text-[11.5px] leading-relaxed text-slate-500">Drop, Cover, Hold On—lalu pilih jalur evakuasi yang benar.</p>
+          </li>
+          <li class="reveal rounded-2xl border border-slate-200/80 bg-white p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 font-display text-xs font-bold text-emerald-700 ring-1 ring-emerald-100">05</span>
+            <h3 class="mt-3 font-display text-sm font-bold text-navy-900">Evakuasi</h3>
+            <p class="mt-1 text-[11.5px] leading-relaxed text-slate-500">Keluar lewat tangga darurat, menuju titik kumpul, dan absensi.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SAFETY TIPS -->
+    <section class="pt-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Bawa pulang</p>
+              <h2 class="mt-1.5 font-display text-xl font-bold text-navy-900">Empat kebiasaan siaga</h2>
+            </div>
+            <a href="materi.html#mitigasi-pra-bencana" class="text-[11.5px] font-bold text-blue-700 hover:underline">Pelajari panduan lengkap</a>
+          </div>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl bg-slate-50 p-4">
+              <i data-lucide="backpack" class="h-5 w-5 text-blue-700"></i>
+              <p class="mt-2 text-[12.5px] font-bold text-navy-900">Tas siaga 72 jam</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Air, makanan, P3K, senter, dokumen, dan peluit.</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4">
+              <i data-lucide="map" class="h-5 w-5 text-amber-600"></i>
+              <p class="mt-2 text-[12.5px] font-bold text-navy-900">Jalur evakuasi</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Kenali dua jalur keluar dan titik kumpul terdekat.</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4">
+              <i data-lucide="shield" class="h-5 w-5 text-emerald-600"></i>
+              <p class="mt-2 text-[12.5px] font-bold text-navy-900">Drop, Cover, Hold On</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Merunduk, berlindung, dan berpegangan sampai reda.</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4">
+              <i data-lucide="radio" class="h-5 w-5 text-violet-600"></i>
+              <p class="mt-2 text-[12.5px] font-bold text-navy-900">Sumber resmi</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Pantau BMKG/BNPB dan jangan sebar hoaks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/simulasi.js" defer></script>
+  <script type="module" src="assets/js/simulasi-scene.js"></script>
+</body>
+</html>

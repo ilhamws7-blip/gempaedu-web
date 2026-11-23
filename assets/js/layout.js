@@ -1,0 +1,272 @@
+/* =========================================================
+   GempaEdu — Layout bersama: navigasi, footer, interaksi umum
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var LINKS = [
+    { page: "home", label: "Beranda", href: "index.html" },
+    { page: "materi", label: "Materi", href: "materi.html" },
+    { page: "simulasi", label: "Simulasi 3D", href: "simulasi.html" },
+    { page: "publikasi", label: "Publikasi", href: "index.html#publikasi" },
+    { page: "kontak", label: "Kontak", href: "index.html#kontak" }
+  ];
+
+  function navItems() {
+    return LINKS.map(function (item) {
+      var active = document.body.getAttribute("data-page") === item.page;
+      return '<a href="' + item.href + '" class="nav-link ' + (active ? "is-active" : "") + '">' + item.label + "</a>";
+    }).join("");
+  }
+
+  function mobileItems() {
+    return LINKS.map(function (item) {
+      var active = document.body.getAttribute("data-page") === item.page;
+      return (
+        '<a href="' + item.href + '" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold ' +
+        (active ? "bg-blue-50 text-blue-800" : "text-slate-600 hover:bg-slate-50") +
+        '">' +
+        item.label +
+        '<i data-lucide="chevron-right" class="h-4 w-4 opacity-50"></i></a>'
+      );
+    }).join("");
+  }
+
+  function headerTemplate() {
+    return (
+      '<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-blue-800">Lewati ke konten</a>' +
+      '<div class="bg-[#04122b] text-slate-300">' +
+        '<div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-[11px] sm:px-6 lg:px-8">' +
+          '<p class="flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-amber-400 blink-dot"></span>Media edukasi mitigasi gempa bumi · Fisika Kebencanaan</p>' +
+          '<div class="hidden items-center gap-5 sm:flex">' +
+            '<a href="simulasi.html" class="flex items-center gap-1.5 hover:text-white transition"><i data-lucide="play-circle" class="h-3.5 w-3.5"></i>Kelas Virtual</a>' +
+            '<a href="login.html" class="flex items-center gap-1.5 hover:text-white transition"><i data-lucide="lock" class="h-3.5 w-3.5"></i>Admin</a>' +
+          "</div>" +
+        "</div>" +
+      "</div>" +
+      '<nav class="site-nav border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">' +
+        '<div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">' +
+          '<a href="index.html" class="group flex items-center gap-3">' +
+            '<img src="assets/img/logo.svg" alt="Logo GempaEdu" class="h-10 w-10 rounded-xl shadow-lg shadow-blue-900/20 transition group-hover:scale-105" />' +
+            '<span class="leading-tight">' +
+              '<span class="block font-display text-[15px] font-bold tracking-tight text-navy-900">Ilham Wijaya</span>' +
+              '<span class="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-blue-700">Fisika Kebencanaan</span>' +
+            "</span>" +
+          "</a>" +
+          '<div class="hidden items-center gap-7 lg:flex">' + navItems() + "</div>" +
+          '<div class="flex items-center gap-2">' +
+            '<a href="simulasi.html" class="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-900/25 transition hover:-translate-y-0.5 hover:shadow-xl sm:inline-flex">' +
+              '<i data-lucide="play" class="h-3.5 w-3.5 fill-current"></i>Mulai Simulasi' +
+            "</a>" +
+            '<button type="button" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-50 lg:hidden">' +
+              '<i data-lucide="menu" class="h-5 w-5"></i>' +
+            "</button>" +
+          "</div>" +
+        "</div>" +
+        '<div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-white px-4 pb-5 pt-3 lg:hidden">' +
+          '<div class="space-y-1">' + mobileItems() + "</div>" +
+          '<a href="simulasi.html" class="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-3 text-sm font-bold text-white">' +
+            '<i data-lucide="play" class="h-4 w-4 fill-current"></i>Mulai Simulasi 3D' +
+          "</a>" +
+        "</div>" +
+      "</nav>"
+    );
+  }
+
+  function footerTemplate() {
+    var year = new Date().getFullYear();
+    return (
+      '<footer class="relative overflow-hidden bg-[#04122b] text-slate-300">' +
+        '<div class="pointer-events-none absolute inset-0 hero-grid opacity-60"></div>' +
+        '<div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">' +
+          '<div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">' +
+            '<div>' +
+              '<a href="index.html" class="flex items-center gap-3">' +
+                '<img src="assets/img/logo.svg" alt="Logo GempaEdu" class="h-11 w-11 rounded-xl" />' +
+                '<span class="leading-tight"><span class="block font-display text-base font-bold text-white">Ilham Wijaya</span><span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300">Fisika Kebencanaan</span></span>' +
+              "</a>" +
+              '<p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-500">Media edukasi interaktif tentang fisika gempa bumi dan mitigasi bencana untuk mahasiswa, sekolah, dan masyarakat umum.</p>' +
+              '<div class="mt-6 flex gap-2">' +
+                '<a href="#" aria-label="Google Scholar" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"><i data-lucide="graduation-cap" class="h-4 w-4"></i></a>' +
+                '<a href="#" aria-label="ResearchGate" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"><i data-lucide="flask-conical" class="h-4 w-4"></i></a>' +
+                '<a href="#" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"><i data-lucide="linkedin" class="h-4 w-4"></i></a>' +
+                '<a href="#" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"><i data-lucide="youtube" class="h-4 w-4"></i></a>' +
+              "</div>" +
+            "</div>" +
+            '<div>' +
+              '<h3 class="font-display text-sm font-bold text-white">Navigasi</h3>' +
+              '<ul class="mt-4 space-y-2.5 text-sm">' +
+                '<li><a href="index.html" class="text-slate-500 transition hover:text-white">Beranda</a></li>' +
+                '<li><a href="index.html#tentang" class="text-slate-500 transition hover:text-white">Tentang</a></li>' +
+                '<li><a href="materi.html" class="text-slate-500 transition hover:text-white">Materi Edukasi</a></li>' +
+                '<li><a href="simulasi.html" class="text-slate-500 transition hover:text-white">Simulasi 3D</a></li>' +
+                '<li><a href="login.html" class="text-slate-500 transition hover:text-white">Admin CMS</a></li>' +
+              "</ul>" +
+            "</div>" +
+            '<div>' +
+              '<h3 class="font-display text-sm font-bold text-white">Materi</h3>' +
+              '<ul class="mt-4 space-y-2.5 text-sm">' +
+                '<li><a href="materi.html#mengenal-gempa-bumi" class="text-slate-500 transition hover:text-white">Dasar Gempa</a></li>' +
+                '<li><a href="materi.html#gelombang-seismik" class="text-slate-500 transition hover:text-white">Gelombang Seismik</a></li>' +
+                '<li><a href="materi.html#penyebab-gempa-bumi" class="text-slate-500 transition hover:text-white">Penyebab Gempa</a></li>' +
+                '<li><a href="materi.html#drop-cover-hold-on" class="text-slate-500 transition hover:text-white">Drop, Cover, Hold On</a></li>' +
+                '<li><a href="materi.html#mitigasi-pra-bencana" class="text-slate-500 transition hover:text-white">Pra-Bencana</a></li>' +
+              "</ul>" +
+            "</div>" +
+            '<div>' +
+              '<h3 class="font-display text-sm font-bold text-white">Kontak</h3>' +
+              '<ul class="mt-4 space-y-3 text-sm text-slate-500">' +
+                '<li class="flex gap-2.5"><i data-lucide="mail" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><a href="mailto:ilham.wijaya@kampus.ac.id" class="hover:text-white">ilham.wijaya@kampus.ac.id</a></li>' +
+                '<li class="flex gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><span>Gedung Sains Terpadu, Lantai 3<br>Bandung, Indonesia</span></li>' +
+                '<li class="flex gap-2.5"><i data-lucide="clock" class="mt-0.5 h-4 w-4 flex-none text-sky-400"></i><span>Senin–Jumat · 08.00–16.00 WIB</span></li>' +
+              "</ul>" +
+              '<div class="mt-5 rounded-xl border border-amber-400/20 bg-amber-400/10 p-3 text-[11px] leading-relaxed text-amber-200/90">' +
+                '<strong class="font-bold text-amber-300">Darurat gempa?</strong> Ikuti prosedur resmi setempat dan hubungi 112. Situs ini adalah media edukasi.' +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11.5px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">' +
+            '<p>© ' + year + ' Ilham Wijaya · GempaEdu. Dibuat untuk edukasi mitigasi gempa bumi.</p>' +
+            '<p class="flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Prototipe frontend — data demo tersimpan di perangkat Anda</p>' +
+          "</div>" +
+        "</div>" +
+      "</footer>"
+    );
+  }
+
+  function initNav() {
+    var toggle = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("click", function () {
+      var open = menu.classList.toggle("hidden") === false;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.innerHTML = '<i data-lucide="' + (open ? "x" : "menu") + '" class="h-5 w-5"></i>';
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menu.classList.add("hidden");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      });
+    });
+  }
+
+  function initScrolledNav() {
+    var nav = document.querySelector(".site-nav");
+    if (!nav) return;
+    function onScroll() {
+      if (window.scrollY > 12) nav.classList.add("scrolled");
+      else nav.classList.remove("scrolled");
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  function initReveal() {
+    var nodes = document.querySelectorAll(".reveal");
+    if (!nodes.length) return;
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach(function (node) { node.classList.add("is-visible"); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    nodes.forEach(function (node) { observer.observe(node); });
+  }
+
+  function initContactForm() {
+    document.querySelectorAll("[data-contact-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = form.querySelector('[name="name"]');
+        var email = form.querySelector('[name="email"]');
+        var message = form.querySelector('[name="message"]');
+        if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
+          showToast("Lengkapi nama, email, dan pesan terlebih dahulu.", "error");
+          return;
+        }
+        showToast("Terima kasih, " + name.value.trim().split(" ")[0] + "! Pesan demo berhasil disimpan. Form ini belum terhubung ke backend.", "success");
+        form.reset();
+      });
+    });
+  }
+
+  function showToast(message, type) {
+    var container = document.getElementById("toast-container");
+    if (!container) {
+      container = document.createElement("div");
+      container.id = "toast-container";
+      container.className = "fixed bottom-5 right-5 z-[100] flex w-[min(92vw,380px)] flex-col gap-2";
+      container.setAttribute("role", "status");
+      container.setAttribute("aria-live", "polite");
+      document.body.appendChild(container);
+    }
+    var tone = type === "error"
+      ? "border-red-200 bg-red-50 text-red-800"
+      : type === "info"
+        ? "border-blue-200 bg-blue-50 text-blue-900"
+        : "border-emerald-200 bg-emerald-50 text-emerald-800";
+    var icon = type === "error" ? "alert-circle" : type === "info" ? "info" : "check-circle-2";
+
+    var toast = document.createElement("div");
+    toast.className = "toast flex items-start gap-3 rounded-xl border p-3.5 text-sm shadow-xl shadow-slate-900/10 " + tone;
+    toast.innerHTML = '<i data-lucide="' + icon + '" class="mt-0.5 h-5 w-5 flex-none"></i><p class="leading-snug">' + message + "</p>";
+    container.appendChild(toast);
+    if (window.lucide) window.lucide.createIcons();
+
+    window.setTimeout(function () {
+      toast.style.transition = "opacity .35s ease, transform .35s ease";
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(8px)";
+      window.setTimeout(function () { toast.remove(); }, 380);
+    }, 4200);
+  }
+
+  function initAnchors() {
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var id = link.getAttribute("href");
+        if (!id || id === "#") return;
+        var target = document.querySelector(id);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", id);
+      });
+    });
+  }
+
+  function init() {
+    var header = document.getElementById("site-header");
+    if (header) header.innerHTML = headerTemplate();
+    var footer = document.getElementById("site-footer");
+    if (footer) footer.innerHTML = footerTemplate();
+
+    initNav();
+    initScrolledNav();
+    initReveal();
+    initContactForm();
+    initAnchors();
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  window.showToast = showToast;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

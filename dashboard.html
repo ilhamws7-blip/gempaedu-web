@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin — GempaEdu</title>
+  <meta name="description" content="Dashboard admin GempaEdu untuk mengelola materi edukasi, naskah dialog simulasi, dan konten profil." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: "#eef4ff", 100: "#d9e6ff", 200: "#b9d2ff", 300: "#8ab4ff",
+              400: "#548dff", 500: "#2f6bf5", 600: "#1a4ed8", 700: "#0f3b7a",
+              800: "#0a2757", 900: "#071b3d", 950: "#04122b"
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 24px 60px -30px rgba(7, 27, 61, 0.35)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="dashboard" class="min-h-screen bg-[#f5f8fd] font-sans text-slate-800 antialiased">
+  <div class="lg:flex">
+    <!-- SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-slate-200/80 bg-white transition-transform duration-300 lg:translate-x-0">
+      <div class="flex h-16 items-center gap-3 border-b border-slate-100 px-5">
+        <img src="assets/img/logo.svg" alt="Logo GempaEdu" class="h-9 w-9 rounded-xl" />
+        <div class="leading-tight">
+          <p class="font-display text-sm font-bold text-navy-900">GempaEdu</p>
+          <p class="text-[9px] font-extrabold uppercase tracking-[0.16em] text-blue-600">Admin Panel</p>
+        </div>
+        <button type="button" id="sidebar-close" class="ml-auto flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Tutup menu"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+
+      <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-5" aria-label="Navigasi admin">
+        <p class="px-3 pb-2 text-[9.5px] font-extrabold uppercase tracking-[0.18em] text-slate-500">Workspace</p>
+        <a href="#ringkasan" data-panel="ringkasan" class="admin-sidebar-link is-active">
+          <i data-lucide="layout-dashboard" class="h-4 w-4"></i><span class="flex-1">Ringkasan</span>
+        </a>
+        <a href="#materi" data-panel="materi" class="admin-sidebar-link">
+          <i data-lucide="book-open" class="h-4 w-4"></i><span class="flex-1">Materi</span>
+          <span id="nav-count-materials" class="rounded-full bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-bold text-slate-500">8</span>
+        </a>
+        <a href="#skenario" data-panel="skenario" class="admin-sidebar-link">
+          <i data-lucide="messages-square" class="h-4 w-4"></i><span class="flex-1">Skenario Dialog</span>
+          <span id="nav-count-dialogues" class="rounded-full bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-bold text-slate-500">26</span>
+        </a>
+        <a href="#pengaturan" data-panel="pengaturan" class="admin-sidebar-link">
+          <i data-lucide="settings" class="h-4 w-4"></i><span class="flex-1">Pengaturan</span>
+        </a>
+
+        <p class="px-3 pb-2 pt-6 text-[9.5px] font-extrabold uppercase tracking-[0.18em] text-slate-500">Situs publik</p>
+        <a href="index.html" class="admin-sidebar-link"><i data-lucide="user-round" class="h-4 w-4"></i><span class="flex-1">Profil dosen</span><i data-lucide="external-link" class="h-3 w-3 opacity-40"></i></a>
+        <a href="materi.html" class="admin-sidebar-link"><i data-lucide="library" class="h-4 w-4"></i><span class="flex-1">Halaman materi</span><i data-lucide="external-link" class="h-3 w-3 opacity-40"></i></a>
+        <a href="simulasi.html" class="admin-sidebar-link"><i data-lucide="box" class="h-4 w-4"></i><span class="flex-1">Simulasi 3D</span><i data-lucide="external-link" class="h-3 w-3 opacity-40"></i></a>
+      </nav>
+
+      <div class="border-t border-slate-100 p-3">
+        <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+          <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-navy-900 font-display text-[11px] font-bold text-white">IW</span>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-user-name" class="truncate text-[11.5px] font-bold text-navy-900">Ilham Wijaya</p>
+            <p class="text-[9.5px] text-slate-500">Administrator</p>
+          </div>
+          <button type="button" id="logout-btn" class="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 transition hover:bg-white hover:text-red-600" aria-label="Keluar" title="Keluar"><i data-lucide="log-out" class="h-3.5 w-3.5"></i></button>
+        </div>
+        <p class="mt-2 flex items-center justify-center gap-1.5 text-[9px] text-slate-500"><i data-lucide="hard-drive" class="h-2.5 w-2.5"></i>Data demo · localStorage</p>
+      </div>
+    </aside>
+
+    <div id="admin-overlay" class="fixed inset-0 z-40 hidden bg-navy-950/50 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- MAIN -->
+    <div class="flex min-h-screen w-full flex-col lg:pl-64">
+      <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <button type="button" id="sidebar-open" class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 lg:hidden" aria-label="Buka menu"><i data-lucide="menu" class="h-4 w-4"></i></button>
+        <div class="min-w-0 flex-1">
+          <h1 id="topbar-title" class="truncate font-display text-[15px] font-bold text-navy-900">Ringkasan</h1>
+          <p id="topbar-subtitle" class="truncate text-[10px] text-slate-500">Pantau dan kelola konten edukasi</p>
+        </div>
+        <span id="topbar-date" class="hidden rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10.5px] font-semibold text-slate-500 md:block"></span>
+        <a href="index.html" target="_blank" rel="noopener" class="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10.5px] font-bold text-slate-600 transition hover:border-blue-300 hover:text-blue-700 sm:flex">
+          <i data-lucide="external-link" class="h-3.5 w-3.5"></i>Lihat situs
+        </a>
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-navy-900 font-display text-[11px] font-bold text-white">IW</span>
+      </header>
+
+      <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <!-- ============ RINGKASAN ============ -->
+        <section id="panel-ringkasan" class="admin-panel is-active">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Selamat datang kembali</p>
+              <h2 class="mt-1.5 font-display text-2xl font-bold tracking-tight text-navy-900">Halo, Pak Ilham 👋</h2>
+              <p class="mt-1 text-[12.5px] text-slate-500">Berikut ringkasan konten edukasi dan simulasi Anda hari ini.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-add-material class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-2.5 text-[11.5px] font-bold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5">
+                <i data-lucide="plus" class="h-3.5 w-3.5"></i>Tambah materi
+              </button>
+              <a href="simulasi.html" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[11.5px] font-bold text-slate-600 transition hover:border-blue-300 hover:text-blue-700">
+                <i data-lucide="play" class="h-3.5 w-3.5"></i>Buka simulasi
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Total materi</span><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><i data-lucide="book-open" class="h-4 w-4"></i></span></div>
+              <p id="stat-materials" class="mt-3 font-display text-2xl font-bold text-navy-900">8</p>
+              <p class="mt-0.5 text-[10.5px] text-slate-500">Modul edukasi aktif</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Langkah dialog</span><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><i data-lucide="messages-square" class="h-4 w-4"></i></span></div>
+              <p id="stat-dialogues" class="mt-3 font-display text-2xl font-bold text-navy-900">26</p>
+              <p class="mt-0.5 text-[10.5px] text-slate-500">Dalam skenario simulasi</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Karakter</span><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><i data-lucide="users" class="h-4 w-4"></i></span></div>
+              <p id="stat-characters" class="mt-3 font-display text-2xl font-bold text-navy-900">6</p>
+              <p class="mt-0.5 text-[10.5px] text-slate-500">Guru &amp; lima siswa</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Kategori</span><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-50 text-violet-700"><i data-lucide="tags" class="h-4 w-4"></i></span></div>
+              <p id="stat-categories" class="mt-3 font-display text-2xl font-bold text-navy-900">5</p>
+              <p class="mt-0.5 text-[10.5px] text-slate-500">Topik pembelajaran</p>
+            </div>
+          </div>
+
+          <div class="mt-5 grid gap-5 xl:grid-cols-[1.25fr_0.75fr]">
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div><h3 class="font-display text-sm font-bold text-navy-900">Distribusi materi</h3><p class="mt-0.5 text-[10.5px] text-slate-500">Jumlah modul per kategori</p></div>
+                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[9.5px] font-bold text-slate-500">Live</span>
+              </div>
+              <div id="category-chart" class="mt-5 space-y-3.5"></div>
+            </div>
+
+            <div class="space-y-5">
+              <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                <h3 class="font-display text-sm font-bold text-navy-900">Aksi cepat</h3>
+                <div class="mt-3 space-y-2">
+                  <button type="button" data-add-material class="flex w-full items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-left transition hover:border-blue-300 hover:bg-blue-50/40">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><i data-lucide="file-plus-2" class="h-4 w-4"></i></span>
+                    <span class="flex-1 text-[11.5px] font-bold text-slate-700">Tulis materi baru</span>
+                    <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-slate-300"></i>
+                  </button>
+                  <button type="button" data-go-panel="skenario" class="flex w-full items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-left transition hover:border-amber-300 hover:bg-amber-50/40">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700"><i data-lucide="messages-square" class="h-4 w-4"></i></span>
+                    <span class="flex-1 text-[11.5px] font-bold text-slate-700">Kelola dialog simulasi</span>
+                    <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-slate-300"></i>
+                  </button>
+                  <a href="index.html" target="_blank" rel="noopener" class="flex w-full items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-left transition hover:border-emerald-300 hover:bg-emerald-50/40">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><i data-lucide="external-link" class="h-4 w-4"></i></span>
+                    <span class="flex-1 text-[11.5px] font-bold text-slate-700">Lihat halaman publik</span>
+                    <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-slate-300"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-5">
+                <div class="flex items-start gap-3">
+                  <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-white text-emerald-700 shadow-sm"><i data-lucide="database" class="h-4 w-4"></i></span>
+                  <div>
+                    <p class="text-[11.5px] font-bold text-emerald-900">Tersimpan di perangkat</p>
+                    <p class="mt-1 text-[10.5px] leading-relaxed text-emerald-800/80">Perubahan materi dan dialog langsung aktif di situs publik pada browser ini. Hubungkan backend MySQL untuk penyimpanan permanen.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+            <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div><h3 class="font-display text-sm font-bold text-navy-900">Materi terbaru</h3><p class="mt-0.5 text-[10.5px] text-slate-500">Empat modul terakhir yang diperbarui</p></div>
+              <button type="button" data-go-panel="materi" class="inline-flex items-center gap-1 text-[10.5px] font-bold text-blue-700 hover:underline">Lihat semua<i data-lucide="arrow-right" class="h-3 w-3"></i></button>
+            </div>
+            <div id="recent-materials" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- ============ MATERI ============ -->
+        <section id="panel-materi" class="admin-panel">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Manajemen konten</p>
+              <h2 class="mt-1.5 font-display text-2xl font-bold tracking-tight text-navy-900">Materi edukasi</h2>
+              <p class="mt-1 text-[12.5px] text-slate-500"><span id="materials-count-label">8</span> modul · perubahan langsung tampil di halaman materi.</p>
+            </div>
+            <button type="button" data-add-material class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-2.5 text-[11.5px] font-bold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i>Tambah materi
+            </button>
+          </div>
+
+          <div class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+            <div class="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"></i>
+                <input id="admin-material-search" type="search" class="field py-2 pl-9 text-[12px]" placeholder="Cari judul, slug, atau ringkasan…" autocomplete="off" />
+              </div>
+              <select id="admin-material-filter" class="field w-full py-2 text-[12px] sm:w-48">
+                <option value="all">Semua kategori</option>
+              </select>
+              <span id="materials-filter-count" class="flex-none text-[10.5px] text-slate-500">8 materi</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Judul</th>
+                    <th>Kategori</th>
+                    <th>Level</th>
+                    <th>Durasi</th>
+                    <th>Diperbarui</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="materials-tbody"></tbody>
+              </table>
+            </div>
+            <div id="materials-empty" class="hidden p-10 text-center">
+              <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-500"><i data-lucide="search-x" class="h-5 w-5"></i></span>
+              <p class="mt-3 text-sm font-bold text-navy-900">Tidak ada materi yang cocok</p>
+              <p class="mt-1 text-[11.5px] text-slate-500">Ubah kata kunci atau tambahkan materi baru.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SKENARIO ============ -->
+        <section id="panel-skenario" class="admin-panel">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Simulasi 3D</p>
+              <h2 class="mt-1.5 font-display text-2xl font-bold tracking-tight text-navy-900">Skenario dialog</h2>
+              <p class="mt-1 text-[12.5px] text-slate-500"><span id="dialogues-count-label">26</span> langkah · guru &amp; lima siswa.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="reset-dialogues-btn" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[11.5px] font-bold text-slate-600 transition hover:border-red-300 hover:text-red-600">
+                <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>Reset naskah
+              </button>
+              <button type="button" id="add-dialogue-btn" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#0f3b7a] to-[#1d63c9] px-4 py-2.5 text-[11.5px] font-bold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5">
+                <i data-lucide="plus" class="h-3.5 w-3.5"></i>Tambah langkah
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-start gap-3 rounded-xl border border-amber-200/70 bg-amber-50/80 p-4">
+            <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-amber-100 text-amber-700"><i data-lucide="info" class="h-4 w-4"></i></span>
+            <p class="text-[11px] leading-relaxed text-amber-900/80"><strong class="font-bold">Perubahan langsung diterapkan.</strong> Naskah yang Anda ubah akan dipakai pada simulasi kelas 3D. Langkah dengan aksi <code class="rounded bg-white/70 px-1 font-mono text-[10px]">SHAKE</code>, <code class="rounded bg-white/70 px-1 font-mono text-[10px]">EVACUATE</code>, dan <code class="rounded bg-white/70 px-1 font-mono text-[10px]">ASSEMBLY</code> memicu animasi khusus di scene 3D.</p>
+          </div>
+
+          <div class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th class="w-10">#</th>
+                    <th>Karakter</th>
+                    <th>Naskah dialog</th>
+                    <th>Aksi</th>
+                    <th>Urutan</th>
+                    <th class="text-right">Edit</th>
+                  </tr>
+                </thead>
+                <tbody id="dialogues-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-center justify-between">
+              <div><h3 class="font-display text-sm font-bold text-navy-900">Karakter scene 3D</h3><p class="mt-0.5 text-[10.5px] text-slate-500">Nama dan peran mengikuti aset scene. Pengaturan model akan tersedia setelah backend.</p></div>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[9.5px] font-bold text-slate-500">6 karakter</span>
+            </div>
+            <div id="character-cards" class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+          </div>
+        </section>
+
+        <!-- ============ PENGATURAN ============ -->
+        <section id="panel-pengaturan" class="admin-panel">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">Konfigurasi</p>
+            <h2 class="mt-1.5 font-display text-2xl font-bold tracking-tight text-navy-900">Pengaturan</h2>
+            <p class="mt-1 text-[12.5px] text-slate-500">Kelola sesi, data demo, dan rencana integrasi backend.</p>
+          </div>
+
+          <div class="mt-5 grid gap-5 xl:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="user-shield" class="h-5 w-5"></i></span>
+                <div><h3 class="font-display text-sm font-bold text-navy-900">Sesi &amp; keamanan</h3><p class="text-[10.5px] text-slate-500">Akun admin yang sedang aktif</p></div>
+              </div>
+              <dl class="mt-5 space-y-3 text-[12px]">
+                <div class="flex items-center justify-between gap-3"><dt class="text-slate-500">Nama</dt><dd id="settings-name" class="font-bold text-slate-700">Ilham Wijaya</dd></div>
+                <div class="flex items-center justify-between gap-3"><dt class="text-slate-500">Username</dt><dd class="font-mono text-[11px] font-bold text-slate-700">admin</dd></div>
+                <div class="flex items-center justify-between gap-3"><dt class="text-slate-500">Email</dt><dd id="settings-email" class="break-all text-right font-semibold text-slate-700">ilham.wijaya@kampus.ac.id</dd></div>
+                <div class="flex items-center justify-between gap-3"><dt class="text-slate-500">Sesi berakhir</dt><dd id="settings-expiry" class="font-semibold text-slate-700">—</dd></div>
+              </dl>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a href="login.html" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-[10.5px] font-bold text-slate-600 transition hover:border-blue-300 hover:text-blue-700"><i data-lucide="key-round" class="h-3.5 w-3.5"></i>Ganti akun</a>
+                <button type="button" id="logout-settings-btn" class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[10.5px] font-bold text-red-700 transition hover:bg-red-100"><i data-lucide="log-out" class="h-3.5 w-3.5"></i>Keluar</button>
+              </div>
+              <p class="mt-4 text-[10px] leading-relaxed text-slate-500">Autentikasi demo disimpan di localStorage. Produksi: bcrypt + JWT dengan masa berlaku token.</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><i data-lucide="server-cog" class="h-5 w-5"></i></span>
+                <div><h3 class="font-display text-sm font-bold text-navy-900">Integrasi backend</h3><p class="text-[10.5px] text-slate-500">Rencana sesuai PRD</p></div>
+              </div>
+              <ul class="mt-5 space-y-2.5">
+                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>REST API Node.js / FastAPI<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
+                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>Database MySQL &amp; skema PRD<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
+                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>JWT untuk endpoint CMS<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
+                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>Upload media &amp; PDF<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
+              </ul>
+              <p class="mt-4 text-[10px] leading-relaxed text-slate-500">Frontend saat ini memakai localStorage sebagai pengganti sementara agar alur CMS dapat diuji end-to-end.</p>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-red-200/70 bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600"><i data-lucide="triangle-alert" class="h-5 w-5"></i></span>
+              <div><h3 class="font-display text-sm font-bold text-navy-900">Zona data demo</h3><p class="text-[10.5px] text-slate-500">Tindakan berikut tidak dapat dibatalkan.</p></div>
+            </div>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <button type="button" id="reset-materials-btn" class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3.5 py-3 text-[11px] font-bold text-slate-600 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"><span>Reset materi</span><i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i></button>
+              <button type="button" id="reset-dialogues-settings-btn" class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3.5 py-3 text-[11px] font-bold text-slate-600 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"><span>Reset dialog</span><i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i></button>
+              <button type="button" id="reset-progress-btn" class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3.5 py-3 text-[11px] font-bold text-slate-600 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"><span>Reset progres</span><i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i></button>
+              <button type="button" id="reset-all-btn" class="flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-[11px] font-bold text-red-700 transition hover:bg-red-100"><span>Reset semua</span><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <p class="mt-10 flex flex-col items-center justify-center gap-1 border-t border-slate-200/70 pt-5 text-center text-[10px] text-slate-500 sm:flex-row sm:gap-2">
+          <span>© <span id="admin-year">2026</span> GempaEdu Admin</span>
+          <span class="hidden sm:inline">·</span>
+          <span>Prototipe frontend · bukan terhubung ke MySQL</span>
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>
