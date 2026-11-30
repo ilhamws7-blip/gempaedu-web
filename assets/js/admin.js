@@ -758,6 +758,11 @@
     init();
   }
 
+  // Dashboard menyegarkan tampilan saat data segar datang dari PostgreSQL (Supabase).
+  document.addEventListener("gempa:sync", function () {
+    if (typeof refreshAll === "function") refreshAll();
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {

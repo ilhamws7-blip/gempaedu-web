@@ -196,7 +196,28 @@
           showToast("Lengkapi nama, email, dan pesan terlebih dahulu.", "error");
           return;
         }
-        showToast("Terima kasih, " + name.value.trim().split(" ")[0] + "! Pesan demo berhasil disimpan. Form ini belum terhubung ke backend.", "success");
+
+        var payload = {
+          name: name.value.trim(),
+          email: email.value.trim(),
+          subject: (form.querySelector('[name="subject"]') || {}).value || "",
+          message: message.value.trim()
+        };
+
+        // Saat Supabase aktif, pesan tersimpan di tabel contact_messages.
+        if (window.GempaSupabase && window.GempaSupabase.active && window.GempaSupabase.sendContact) {
+          window.GempaSupabase.sendContact(payload).then(function (result) {
+            if (result && result.ok) {
+              showToast("Terima kasih, " + payload.name.split(" ")[0] + "! Pesan sudah tersimpan di database.", "success");
+              form.reset();
+            } else {
+              showToast("Pesan gagal terkirim: " + ((result && result.error) || "coba lagi nanti."), "error");
+            }
+          });
+          return;
+        }
+
+        showToast("Terima kasih, " + payload.name.split(" ")[0] + "! Pesan demo berhasil disimpan. Form ini belum terhubung ke backend.", "success");
         form.reset();
       });
     });

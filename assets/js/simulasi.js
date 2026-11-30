@@ -497,6 +497,16 @@
     init();
   }
 
+  // Perbarui langkah dialog saat data segar datang dari PostgreSQL (Supabase).
+  document.addEventListener("gempa:sync", function (event) {
+    if (!event.detail || event.detail.section !== "dialogues") return;
+    var fresh = window.GempaStore.getDialogues();
+    if (fresh && fresh.length && JSON.stringify(fresh) !== JSON.stringify(steps)) {
+      steps = fresh;
+      if (state.index === 0) renderStep();
+    }
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {

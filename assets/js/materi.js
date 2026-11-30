@@ -128,6 +128,9 @@
     if (reset) {
       reset.addEventListener("click", function () {
         try { localStorage.removeItem(window.GempaStore.keys.progress); } catch (err) { /* noop */ }
+        if (window.GempaSupabaseSync && typeof window.GempaSupabaseSync.progress === "function") {
+          window.GempaSupabaseSync.progress([]);
+        }
         renderSidebarList();
         renderList();
         window.showToast("Progres belajar direset.", "info");
@@ -496,6 +499,12 @@
     window.addEventListener("scroll", function () {
       if (state.activeSlug) updateReadingProgress(state.toc || []);
     }, { passive: true });
+
+    // Render ulang saat data segar datang dari PostgreSQL (Supabase).
+    document.addEventListener("gempa:sync", function (event) {
+      var section = event.detail && event.detail.section;
+      if (section === "materials" || section === "progress") route();
+    });
 
     route();
   }

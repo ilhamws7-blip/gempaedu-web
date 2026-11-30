@@ -181,7 +181,7 @@
                   <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-white text-emerald-700 shadow-sm"><i data-lucide="database" class="h-4 w-4"></i></span>
                   <div>
                     <p class="text-[11.5px] font-bold text-emerald-900">Tersimpan di perangkat</p>
-                    <p class="mt-1 text-[10.5px] leading-relaxed text-emerald-800/80">Perubahan materi dan dialog langsung aktif di situs publik pada browser ini. Hubungkan backend MySQL untuk penyimpanan permanen.</p>
+                    <p class="mt-1 text-[10.5px] leading-relaxed text-emerald-800/80">Perubahan materi dan dialog langsung aktif di situs publik dan tersimpan di PostgreSQL (Supabase). Selama Supabase belum dikonfigurasi, data disimpan sementara di perangkat ini.</p>
                   </div>
                 </div>
               </div>
@@ -325,15 +325,15 @@
             <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
               <div class="flex items-center gap-3">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><i data-lucide="server-cog" class="h-5 w-5"></i></span>
-                <div><h3 class="font-display text-sm font-bold text-navy-900">Integrasi backend</h3><p class="text-[10.5px] text-slate-500">Rencana sesuai PRD</p></div>
+                <div><h3 class="font-display text-sm font-bold text-navy-900">Integrasi backend</h3><p class="text-[10.5px] text-slate-500">Supabase PostgreSQL</p></div>
               </div>
               <ul class="mt-5 space-y-2.5">
-                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>REST API Node.js / FastAPI<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
-                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>Database MySQL &amp; skema PRD<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
-                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>JWT untuk endpoint CMS<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
-                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>Upload media &amp; PDF<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
+                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><i data-lucide="check" class="h-3 w-3"></i></span>PostgreSQL (Supabase) &amp; skema RLS<span class="ml-auto rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">Aktif</span></li>
+                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><i data-lucide="check" class="h-3 w-3"></i></span>Supabase Auth untuk login admin<span class="ml-auto rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700">Aktif</span></li>
+                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>Storage untuk upload media &amp; PDF<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
+                <li class="flex items-center gap-2.5 text-[11.5px] text-slate-600"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-amber-50 text-amber-600"><i data-lucide="clock-3" class="h-3 w-3"></i></span>Edge Functions untuk kuis otomatis<span class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">Rencana</span></li>
               </ul>
-              <p class="mt-4 text-[10px] leading-relaxed text-slate-500">Frontend saat ini memakai localStorage sebagai pengganti sementara agar alur CMS dapat diuji end-to-end.</p>
+              <p class="mt-4 text-[10px] leading-relaxed text-slate-500">Jalankan <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-[9.5px]">supabase/schema.sql</code> dan isi <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-[9.5px]">supabase-config.js</code> untuk mengaktifkan penyimpanan permanen. Tanpa konfigurasi, situs memakai mode demo perangkat.</p>
             </div>
           </div>
 
@@ -354,7 +354,7 @@
         <p class="mt-10 flex flex-col items-center justify-center gap-1 border-t border-slate-200/70 pt-5 text-center text-[10px] text-slate-500 sm:flex-row sm:gap-2">
           <span>© <span id="admin-year">2026</span> GempaEdu Admin</span>
           <span class="hidden sm:inline">·</span>
-          <span>Prototipe frontend · bukan terhubung ke MySQL</span>
+          <span>Frontend + backend Supabase PostgreSQL</span>
         </p>
       </main>
     </div>
@@ -364,6 +364,8 @@
 
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/supabase-config.js" defer></script>
+  <script src="assets/js/supabase-client.js" defer></script>
   <script src="assets/js/ui.js" defer></script>
   <script src="assets/js/layout.js" defer></script>
   <script src="assets/js/admin.js" defer></script>

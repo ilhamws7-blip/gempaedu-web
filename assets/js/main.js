@@ -61,6 +61,11 @@
     initDemoActions();
     if (window.lucide) window.lucide.createIcons();
 
+    // Render ulang materi unggulan saat data segar datang dari Supabase.
+    document.addEventListener("gempa:sync", function (event) {
+      if (event.detail && event.detail.section === "materials") renderFeatured();
+    });
+
     // Re-observe cards injected after the shared reveal observer ran.
     var injected = document.querySelectorAll(".reveal:not(.is-visible)");
     if ("IntersectionObserver" in window && injected.length) {

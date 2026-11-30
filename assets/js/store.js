@@ -1,7 +1,10 @@
 /* =========================================================
-   GempaEdu — Penyimpanan data demo (localStorage)
-   Frontend-only: berfungsi sebagai "database" sementara
-   sampai backend MySQL + REST API tersedia.
+   GempaEdu — Lapisan data lokal (cache localStorage)
+   Cache ini berperan sebagai cermin cepat dari database
+   PostgreSQL (Supabase). Setiap perubahan diteruskan ke
+   Supabase lewat window.GempaSupabaseSync. Jika Supabase
+   belum dikonfigurasi, cache menjadi penyimpanan demo
+   mandiri (mode offline).
    ========================================================= */
 (function () {
   "use strict";
@@ -44,6 +47,13 @@
     }
   }
 
+  /* Teruskan perubahan cache ke database PostgreSQL (Supabase). */
+  function notify(channel, payload) {
+    if (window.GempaSupabaseSync && typeof window.GempaSupabaseSync[channel] === "function") {
+      try { window.GempaSupabaseSync[channel](payload); } catch (err) { /* noop */ }
+    }
+  }
+
   function defaults() {
     return (window.GEMPA_DATA && window.GEMPA_DATA.materials) || [];
   }
@@ -69,7 +79,9 @@
   }
 
   function saveMaterials(list) {
-    return write(KEYS.materials, list);
+    var ok = write(KEYS.materials, list);
+    notify("materials", list);
+    return ok;
   }
 
   function uniqueSlug(slug, exceptId) {
@@ -113,7 +125,9 @@
 
   function resetMaterials() {
     try { localStorage.removeItem(KEYS.materials); } catch (err) { /* noop */ }
-    return getMaterials();
+    var list = getMaterials();
+    notify("materials", list);
+    return list;
   }
 
   function getDialogues() {
@@ -123,7 +137,9 @@
   }
 
   function saveDialogues(list) {
-    return write(KEYS.dialogues, list);
+    var ok = write(KEYS.dialogues, list);
+    notify("dialogues", list);
+    return ok;
   }
 
   function upsertDialogue(data) {
@@ -153,7 +169,9 @@
 
   function resetDialogues() {
     try { localStorage.removeItem(KEYS.dialogues); } catch (err) { /* noop */ }
-    return getDialogues();
+    var list = getDialogues();
+    notify("dialogues", list);
+    return list;
   }
 
   function getCompleted() {
@@ -171,6 +189,7 @@
     if (index >= 0) list.splice(index, 1);
     else list.push(slug);
     write(KEYS.progress, list);
+    notify("progress", list);
     return list.indexOf(slug) >= 0;
   }
 
@@ -207,6 +226,9 @@
 
   function logout() {
     try { localStorage.removeItem(KEYS.auth); } catch (err) { /* noop */ }
+    if (window.GempaStore && typeof window.GempaStore.logoutAsync === "function") {
+      window.GempaStore.logoutAsync();
+    }
   }
 
   function requireAuth(redirect) {

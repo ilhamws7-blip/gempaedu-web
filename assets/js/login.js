@@ -92,19 +92,26 @@
 
       setLoading(true);
       window.setTimeout(function () {
-        var result = window.GempaStore.login(user, pass);
-        if (!result.ok) {
+        // Saat backend Supabase aktif, loginAsync memakai Supabase Auth.
+        // Jika tidak, login() memakai akun demo lokal.
+        var attempt = typeof window.GempaStore.loginAsync === "function"
+          ? window.GempaStore.loginAsync(user, pass)
+          : window.GempaStore.login(user, pass);
+
+        Promise.resolve(attempt).then(function (result) {
+          if (!result || !result.ok) {
+            setLoading(false);
+            showError(result && result.message ? result.message : "Gagal masuk.");
+            password.focus();
+            password.select();
+            return;
+          }
           setLoading(false);
-          showError(result.message);
-          password.focus();
-          password.select();
-          return;
-        }
-        setLoading(false);
-        window.showToast("Berhasil masuk. Mengalihkan ke dashboard…", "success");
-        window.setTimeout(function () {
-          window.location.href = nextTarget();
-        }, 520);
+          window.showToast("Berhasil masuk. Mengalihkan ke dashboard…", "success");
+          window.setTimeout(function () {
+            window.location.href = nextTarget();
+          }, 520);
+        });
       }, 650);
     });
 

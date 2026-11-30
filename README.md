@@ -73,7 +73,9 @@ Login demo disimulasikan di browser. Sesi disimpan selama 8 jam.
 │   ├── img/
 │   └── js/
 │       ├── data.js          # Konten demo: profil, materi, dialog, karakter
-│       ├── store.js         # localStorage, auth, progres, CRUD
+│       ├── store.js         # Cache data, auth, progres, CRUD
+│       ├── supabase-config.js # Konfigurasi koneksi Supabase (URL & anon key)
+│       ├── supabase-client.js # Integrasi PostgreSQL + Supabase Auth
 │       ├── layout.js        # Navigasi, footer, toast, form kontak
 │       ├── ui.js            # Helper kategori dan kartu materi
 │       ├── main.js          # Beranda
@@ -87,14 +89,50 @@ Login demo disimulasikan di browser. Sesi disimpan selama 8 jam.
 
 ## Data Demo
 
-Data disimpan di `localStorage` browser:
+Data disimpan di `localStorage` browser sebagai **cache cermin** dari database PostgreSQL (Supabase):
 
 - `gempa_materials_v1` — materi
 - `gempa_dialogues_v1` — langkah dialog
 - `gempa_progress_v1` — progres belajar
 - `gempa_auth_v1` — sesi admin
+- `gempa_device_v1` — ID perangkat untuk progres anonim
 
 Reset materi, dialog, dan progres melalui **Dashboard → Pengaturan**.
+
+## Backend: Supabase PostgreSQL
+
+Backend memakai **Supabase** (PostgreSQL + Auth + REST otomatis). Tabel utama:
+
+| Tabel | Fungsi |
+| --- | --- |
+| `materials` | Materi edukasi (CRUD via CMS) |
+| `dialogues` | Langkah dialog simulasi 3D |
+| `characters` | Karakter kelas virtual |
+| `lesson_progress` | Progres belajar per perangkat |
+| `contact_messages` | Pesan dari form kontak |
+| `app_settings` | Pengaturan aplikasi (key/value) |
+
+Keamanan memakai **Row Level Security**: publik hanya bisa membaca materi/dialog/karakter, sedangkan tulis hanya untuk admin yang login lewat Supabase Auth.
+
+### Cara mengaktifkan
+
+1. Buat project di [supabase.com](https://supabase.com).
+2. Buka **SQL Editor**, jalankan seluruh isi [`supabase/schema.sql`](supabase/schema.sql).
+3. Buka **Authentication → Users → Add user**, buat akun admin (email + password).
+4. Buka **Project Settings → API**, salin *Project URL* dan *anon public key*.
+5. Edit `assets/js/supabase-config.js`:
+
+   ```js
+   window.GEMPA_SUPABASE = {
+     url: "https://xxxxx.supabase.co",
+     anonKey: "eyJhbGciOi…",
+     enabled: true
+   };
+   ```
+
+6. Selesai. Saat admin pertama kali login, data demo otomatis disalin ke PostgreSQL (`seedAll`).
+
+> Selama Supabase belum dikonfigurasi, situs tetap berjalan penuh dalam **mode demo offline** memakai `localStorage`.
 
 ## Teknologi
 
@@ -102,17 +140,18 @@ Reset materi, dialog, dan progres melalui **Dashboard → Pengaturan**.
 - [Tailwind CSS Play CDN](https://tailwindcss.com/docs/installation/play-cdn)
 - [Lucide Icons](https://lucide.dev/)
 - [Three.js](https://threejs.org/) 0.160 (ES modules + OrbitControls)
+- [Supabase](https://supabase.com/) — PostgreSQL, Auth, dan REST API otomatis
 
-## Batasan Versi Frontend
+## Batasan Versi Saat Ini
 
-- Autentikasi dan penyimpanan data masih disimulasikan di browser; belum terhubung ke backend, MySQL, JWT, atau REST API.
-- Konten profil, materi, publikasi, dan dialog merupakan data demo/placeholder.
+- Autentikasi memakai Supabase Auth (email + password); peran admin diatur lewat metadata user.
+- Konten profil, materi, publikasi, dan dialog bawaan merupakan data demo/placeholder.
 - Editor CMS belum mendukung unggah gambar/PDF atau embed video YouTube.
 - Seluruh halaman membutuhkan koneksi internet untuk CDN.
 
 ## Rencana Pengembangan
 
-Sesuai PRD: REST API (Node.js/FastAPI), database MySQL, autentikasi JWT + bcrypt, upload media/PDF, serta editor konten yang lebih lengkap.
+Storage Supabase untuk unggah media/PDF, Edge Functions untuk kuis otomatis dan notifikasi email, serta editor konten yang lebih lengkap.
 
 ---
 
