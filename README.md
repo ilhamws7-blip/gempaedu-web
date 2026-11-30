@@ -4,6 +4,14 @@ Frontend statis untuk **profil dosen**, **modul edukasi fisika kebencanaan**, **
 
 ![Pratinjau kelas virtual 3D](assets/img/kelas-preview.svg)
 
+## Demo Online
+
+Website ini sudah terpasang dan bisa diakses publik di:
+
+**https://ilhamws7-blip.github.io/gempaedu-web/**
+
+Repository: https://github.com/ilhamws7-blip/gempaedu-web
+
 ## Fitur
 
 - **Profil dosen** — hero, statistik, tentang, keahlian, riwayat pendidikan, publikasi, testimoni, dan form kontak demo.
